@@ -1,0 +1,38 @@
+{
+  "name": "ai-sdlc-skills",
+  "version": "0.4.0",
+  "description": "SME-led software lifecycle: the human expert owns product, design, hosting and cost decisions while AI runs the process as project manager, UI/UX designer, developer, security advisor, senior code reviewer and QA.",
+  "author": {
+    "name": "Jeff Willener",
+    "url": "https://github.com/mtnman1010"
+  },
+  "homepage": "https://github.com/mtnman1010/AI-SDLC-Skills",
+  "repository": "https://github.com/mtnman1010/AI-SDLC-Skills",
+  "license": "MIT",
+  "keywords": [
+    "sdlc",
+    "skills",
+    "tdd",
+    "requirements",
+    "ux-design",
+    "code-review",
+    "qa",
+    "security",
+    "project-management"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI-SDLC Skills",
+    "shortDescription": "SME-led software lifecycle with AI in every delivery role",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use sdlc-facilitate to start a new product with me.",
+      "Use sdlc-facilitate to plan an enhancement to this app."
+    ]
+  }
+}

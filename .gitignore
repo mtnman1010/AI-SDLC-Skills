@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+dist/
+build/
+*.zip
+.idea/
+.vscode/
+*.log
+node_modules/
+.gemini/settings.json
+.codex/config.toml
+# Private working material lives outside this repo folder; never copy it in.

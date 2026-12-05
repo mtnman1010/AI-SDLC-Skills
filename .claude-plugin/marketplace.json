@@ -1,0 +1,28 @@
+{
+  "name": "ai-sdlc-skills",
+  "description": "Marketplace for the AI-SDLC-Skills plugin.",
+  "owner": {
+    "name": "Jeff Willener",
+    "url": "https://github.com/mtnman1010"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc-skills",
+      "source": "./",
+      "description": "SME-led software lifecycle: the human expert owns product, design, hosting and cost decisions while AI runs the process as project manager, UI/UX designer, developer, security advisor, senior code reviewer and QA.",
+      "version": "0.4.0",
+      "category": "development",
+      "keywords": [
+        "sdlc",
+        "skills",
+        "tdd",
+        "requirements",
+        "ux-design",
+        "code-review",
+        "qa",
+        "security",
+        "project-management"
+      ]
+    }
+  ]
+}
