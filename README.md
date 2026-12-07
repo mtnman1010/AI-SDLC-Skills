@@ -2,9 +2,18 @@
 
 Version 0.5.0 (preview). MIT licensed. Copyright 2026 Jeff Willener.
 
-A software lifecycle where **you, the subject matter expert (SME), make the product decisions and the AI runs everything else**. You decide what to build, how it looks, where it is hosted, what it may cost and which risks are acceptable. The AI does the project management, design work, development, security review, code review and QA, and tells you what it decided on your behalf.
+If you've used an AI coding agent for more than an afternoon, you've probably noticed it will happily make every decision for you. Some of those it should make. Some it shouldn't.
 
-It works for new products, major and minor enhancements, roadmap features and bug fixes, with Agile or Waterfall. No existing test suite is required.
+This bundle splits the work. **You're the subject matter expert (SME). You make the product decisions. The AI runs everything else.** You decide what to build, how it looks, where it's hosted, what it can cost and which risks you're OK with. The AI handles the project management, design work, development, security review, code review and QA, and it tells you what it decided for you along the way.
+
+It works for:
+
+1. New products
+2. Major and minor enhancements
+3. Roadmap features
+4. Bug fixes
+
+Agile or Waterfall, your pick. A quick note on Agile: here it means building in slices. A slice is a small piece of the product you can actually demo and use. There are no sprints, story points or ceremonies. You build a slice, see it, fix what's wrong, version it, and move on to the next one. You don't need an existing test suite to start.
 
 ## What you decide, what the AI decides
 
@@ -18,9 +27,11 @@ It works for new products, major and minor enhancements, roadmap features and bu
 | Pricing and public claims (when relevant) | Anything else that does not change one of your decisions |
 | Accepting risk, data handling, acceptance and release | |
 
-The full list (D1 to D10) is in the [operating contract](skills/sdlc-facilitate/references/operating-contract.md). You can take back any delegated area at the start of a project.
+The full list (D1 to D10) is in the [operating contract](skills/sdlc-facilitate/references/operating-contract.md). If you want a say in something on the right side, just say so at the start of the project and it's yours.
 
 ## The hats
+
+One AI, several roles. Each role has its skills, and the reviewer roles run as separate agents so the author never grades its own work.
 
 | Hat | Skills | Agents |
 | --- | --- | --- |
@@ -35,7 +46,7 @@ The full list (D1 to D10) is in the [operating contract](skills/sdlc-facilitate/
 
 ## Which phases run
 
-The facilitator classifies each request and skips what is not needed, with a one-line note instead of asking you.
+Not every request needs the full process. A bug fix doesn't need a market analysis. The facilitator sorts each request and skips what isn't needed, with a one-line note instead of a question.
 
 | Work type | Runs |
 | --- | --- |
@@ -44,9 +55,11 @@ The facilitator classifies each request and skips what is not needed, with a one
 | Minor enhancement | Delta requirements, build, review, QA; design, architecture and economics only if triggered |
 | Bug fix | Confirm expected behavior, security quick check, regression-first fix, review, QA |
 
+An API or service with no screens skips the visual design steps. You get an API contract with examples and contract tests instead.
+
 ## Install
 
-Claude Code is the primary platform. The other platforms have manifests and generated agent files but **have not been run yet**; see [validation status](evaluations/results.md).
+Claude Code is the primary platform, and the only one I've run a full project on so far. The others have manifests and generated agent files but **have not been run yet**. See [validation status](evaluations/results.md).
 
 ### Claude Code
 
@@ -89,11 +102,18 @@ The skills still work. Independent reviews run in a fresh session with only the 
 
 ## Start
 
-Ask your agent to use `sdlc-facilitate` and describe your idea or change, for example:
+Ask your agent to use `sdlc-facilitate` and describe your idea or change. For example:
 
 > Use sdlc-facilitate to add appointment reminders to my scheduling app. Agile, and document only this enhancement.
 
-Later, say "resume". The facilitator keeps state in `docs/sdlc/sdlc-state.md` (or wherever you choose).
+Here's what to expect:
+
+1. **One question at a time.** Each one has an ID and a recommendation. If you skip one, it comes back.
+2. **You pick the depth.** Light requirements or deep triage. Quick mockups or a page spec for every screen. You can change your mind each slice.
+3. **Documents get announced.** When a phase document is done, you get the name and path, and you can open it or say continue.
+4. **After each demo:** first it asks about bugs to fix now. Then it asks if you're ready to finalize and version the slice (it suggests a version number, and yours wins). Then it asks about the next slice from the backlog.
+
+Later, say "resume". The facilitator keeps state in `docs/sdlc/sdlc-state.md`, or wherever you choose.
 
 A short [worked example](examples/worked-example.md) shows what the records look like after one small enhancement.
 
@@ -104,7 +124,7 @@ A short [worked example](examples/worked-example.md) shows what the records look
 - Independent review: the author never approves its own work.
 - Nothing leaves your machine (deploy, publish, purchase, message, tracker write) without your explicit authorization.
 
-These are instructions to the AI, not technical enforcement. Platform permissions and your own judgment still matter.
+One thing to be clear on: these are instructions to the AI, not technical enforcement. Platform permissions and your own judgment still matter.
 
 ## Repository layout
 
@@ -126,8 +146,8 @@ python -B scripts/validate_bundle.py
 python -B -m unittest discover -s tests -v
 ```
 
-Python 3.10+, standard library only. See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+Python 3.10+, standard library only. All three need to pass before a commit. See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). If you hit a problem or have an idea, open an issue. I'm happy to take a look.
 
 ## Related work
 
-Inspired by [Superpowers](https://github.com/obra/superpowers), [Matt Pocock's skills](https://github.com/mattpocock/skills) and [arozumenko/sdlc-skills](https://github.com/arozumenko/sdlc-skills). Written independently; see the [design rationale](evaluations/comparison.md).
+Inspired by [Superpowers](https://github.com/obra/superpowers), [Matt Pocock's skills](https://github.com/mattpocock/skills) and [arozumenko/sdlc-skills](https://github.com/arozumenko/sdlc-skills). Written independently. The [design rationale](evaluations/comparison.md) explains where this one differs and why.
