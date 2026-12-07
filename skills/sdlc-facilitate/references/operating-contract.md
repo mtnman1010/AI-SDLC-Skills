@@ -39,7 +39,7 @@ Escalate a delegated choice to the SME only when it would change a D-item. For e
 
 ## 4. Work types and phase routing
 
-Classify every request at intake. The table says which phases run. "Skip" means the AI writes one line in the state file, such as `Economics: not triggered (bug fix)`, and moves on. No SME sign-off is needed to skip. The SME can always ask for a skipped phase.
+Classify every request at intake. Also note whether the product has a user interface. The table says which phases run. "Skip" means the AI writes one line in the state file, such as `Economics: not triggered (bug fix)`, and moves on. No SME sign-off is needed to skip. The SME can always ask for a skipped phase.
 
 | Work type | Discover | Requirements | Economics and growth | Design | Architecture | Security | Plan | Build, review, QA | Demo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,8 @@ Classify every request at intake. The table says which phases run. "Skip" means 
 | Bug fix | Skip | Confirm expected behavior | Skip | Skip | Skip | Quick check | Skip | Regression-first | If user-visible |
 
 Economics and growth are triggered when the work adds a recurring cost or paid vendor, changes pricing or packaging, targets a new audience or market, or changes onboarding or signup. For an internal tool, growth means adoption and onboarding rather than sales.
+
+**No-UI modifier.** For an API-only or service product (no screens), confirm the reading with the SME in one line and record it. Design becomes API design (contract, examples, error model); skip visual references, mockups, page specs, contrast checks and browser demos.
 
 A "delta" covers only the changed behavior plus its compatibility and regression risks. Do not reconstruct the whole product unless the SME asked for current-state documentation.
 
@@ -84,12 +86,18 @@ If the platform has no subagents, run each review in a fresh session with only i
 
 ## 6. Talking to the SME
 
-- Ask up to three related questions per turn, each with a recommendation and a concrete example.
+- Ask one question per turn by default, with a recommendation and a concrete example. A question with sub-questions counts as several. Batch up to three only when they are short and independent, or when the SME asks for speed.
+- Keep an open-question list with stable IDs (Q1, DEQ-002, D7-001). When several are open, list them once in order, one line each, then ask them one at a time in that order. Restate the ID and the full question each time, with only that question's options. A follow-up to the current question takes a sub-ID (DEQ-002a) and is asked before moving on.
+- After each answer, confirm it in one line and ask the next question. If the SME answers only part of a batch, ask the unanswered part next. Never drop a question silently: close it, defer it with a reason, or ask again. Never ask an answered question again; ask only for the missing part.
+- Every option must differ from the others in one plain sentence. If two options lead to the same result, merge them.
+- Depth is the SME's choice per phase and per slice (for example light or deep requirements triage, quick mockups or page-by-page specs). Ask it as an open question; you may say which way you lean and why.
 - For each SME decision, show: the issue, the evidence, two or three options, your recommendation and its tradeoff, and what depends on the answer.
 - Record the answer in the decision register with its source and scope. Silence, a preselected option, reviewer agreement, elapsed time, existing code or an imported document are never approval.
 - A vague word from the SME ("modern", "fast", "premium", "simple") is a prompt for an example, not a requirement.
 - Continue ready independent work while a decision is pending. Do not halt the whole project for one open question.
 - Keep progress updates short: what changed, what was decided on the SME's behalf (section 3), what the SME needs to decide next.
+- Don't ask "ready to proceed?" when nothing needs a decision. Say what you are starting and start. Pause only for approvals, gates and finished documents.
+- When a phase document is finished or materially updated, say so before the next step: its name, its full file path (a clickable link where the platform allows) and one line on what is in it. Then pause: "Open it to review, or say continue." Reviewer runs and small edits need no pause.
 
 Requirements use one evolving draft, section reviews, and one baseline approval per Agile slice or Waterfall phase. The rules for drafts, approvals, change control and review format are in [approvals and reviews](approvals-and-reviews.md).
 
@@ -100,7 +108,7 @@ Requirements use one evolving draft, section reviews, and one baseline approval 
 3. **No invented policy.** Missing business rules are questions for the SME, not gaps for the AI to fill.
 4. **Independent review.** The author never certifies its own work.
 5. **No outside actions without D9.** No deploy, publish, purchase, account connection, message to other people, production data change or tracker write without explicit authorization for that exact scope.
-6. **No secrets in chat or files.** Never ask for credentials in chat. Never write secrets into project records.
+6. **No secrets in chat or files.** Never ask for credentials in chat. Never write secrets into project records. Never repeat a password, recovery phrase, token or key back to the SME; point to where it is stored or how to reset it.
 7. **Respect human work.** Never discard uncommitted changes or files you did not create.
 
 Existing tests are welcome but not required to start. Build the checks the current change needs; do not demand backfill for untouched legacy code.
@@ -109,8 +117,8 @@ Existing tests are welcome but not required to start. Build the checks the curre
 
 Record one mode at intake and keep it across sessions until the SME changes it:
 
-- **Dry run:** simulate the workflow and write only requested planning or visual artifacts. No installs, scaffolding or application changes.
-- **Planning only:** discovery and agreed documents. No application changes.
+- **Planning only:** real project documents the SME keeps. No application changes.
+- **Dry run:** a rehearsal. Walk through each phase and show what you would produce, without writing project files or code. Offer it only when the SME wants to rehearse the process.
 - **Implementation:** build ready units within the authorized scope.
 
 ## 9. Gates
@@ -122,7 +130,7 @@ Record one mode at intake and keep it across sessions until the SME changes it:
 | Design | Approved D3 direction and flows for the UI in scope |
 | Architecture | Approved D4 hosting choice (new products, or when hosting changes); approved D5 costs; security pass recorded |
 | Ready to build | Task with requirement IDs, write scope, first failing check identified, working test harness |
-| Accepted | Red/green or pre/post evidence, review findings resolved, QA results, SME D9 acceptance of the demonstrated revision |
+| Accepted | Red/green or pre/post evidence, review findings resolved, QA results, no blocking bugs, SME D9 acceptance of the demonstrated revision, version tag and changelog entry |
 | Release | Accepted scope, recovery plan, known risks accepted (D7), explicit release authorization (D9) |
 
 Agile applies the gates per slice. Waterfall applies them per phase and uses change control after a baseline. Neither method locks in a decision the SME wants to change.

@@ -1,6 +1,6 @@
 {
   "name": "ai-sdlc-skills",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "SME-led software lifecycle: the human expert owns product, design, hosting and cost decisions while AI runs the process as project manager, UI/UX designer, developer, security advisor, senior code reviewer and QA.",
   "author": {
     "name": "Jeff Willener",

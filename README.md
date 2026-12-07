@@ -1,6 +1,6 @@
 # AI-SDLC-Skills
 
-Version 0.4.0 (preview). MIT licensed. Copyright 2026 Jeff Willener.
+Version 0.5.0 (preview). MIT licensed. Copyright 2026 Jeff Willener.
 
 A software lifecycle where **you, the subject matter expert (SME), make the product decisions and the AI runs everything else**. You decide what to build, how it looks, where it is hosted, what it may cost and which risks are acceptable. The AI does the project management, design work, development, security review, code review and QA, and tells you what it decided on your behalf.
 

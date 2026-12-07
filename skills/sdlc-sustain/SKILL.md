@@ -24,6 +24,10 @@ Read [the operating contract](../sdlc-facilitate/references/operating-contract.m
 2. Get explicit authorization for this exact release (D9). Acceptance of a demo is not release permission.
 3. After an authorized release, check health, key journeys, data integrity and metrics. Roll back or stop at the agreed thresholds. Report what actually happened.
 
+## Handoff when the work stops
+
+When the SME accepts the last planned slice or wants nothing more for now, give a short handoff before calling the work done: how to start the product, where the data lives, backup and restore, how to reset a password (never the password itself), the current version and how to roll back to the previous one, and how to ask for changes later (the [slice loop](../sdlc-facilitate/references/slice-loop.md)).
+
 ## Operate
 
 Set up owners and a cadence, sized to the product, for: monitoring and alerts, incident response, support intake, backup restore tests, dependency and security updates, access reviews, cost and usage against budget, provider changes. If the SME is the only operator, say which of these they will personally carry.

@@ -15,10 +15,11 @@ Read [the operating contract](../sdlc-facilitate/references/operating-contract.m
 2. State which checks and reviews passed and what is still open.
 3. Read start-up commands before running them. Use local or staging data. Running a preview is not permission to deploy, install on a personal device or expose it publicly.
 4. In dry-run mode, label walkthroughs and mockups as simulated.
+5. Use a clearly named demo account with throwaway credentials, and say so. Never create the SME's real account or choose their password; let them sign up themselves, or delete the demo account after acceptance.
 
 ## Show
 
-1. Use the real surface: a browser for web, an emulator or device for mobile, the real app for desktop.
+1. Use the real surface: a browser for web, an emulator or device for mobile, the real app for desktop, real requests (curl or an HTTP client) with their real responses for an API.
 2. Walk the main journey plus one meaningful empty, error or small-screen state.
 3. Record only what you actually observed. Label screenshots and video as such.
 4. If you cannot drive the surface, give the SME the URL or launch steps and the specific things to check, and keep those observations pending until they report back.
@@ -39,6 +40,10 @@ Ask a focused question: does this flow and look meet the intent, what should cha
 
 If the SME is unavailable, pause dependent work at this gate and continue other ready work. No reply is never acceptance.
 
+## After the demo
+
+Follow [the slice loop](../sdlc-facilitate/references/slice-loop.md) every time: ask about bugs to fix now, then "Ready to finalize this slice and version it?" with a suggested version, then "Should we create a new slice with additional enhancements?" Never end a demo without stating the next step. Never code a change straight from demo feedback: capture, triage and run the requirements delta first.
+
 ## Hand-off
 
-Update the state file, decision register and task impacts. Repairs go through `sdlc-tdd` and `sdlc-review`; release readiness goes to `sdlc-sustain`.
+Update the state file, decision register, backlog and task impacts. Repairs go through `sdlc-tdd` and `sdlc-review`; release readiness and the final handoff go to `sdlc-sustain`.

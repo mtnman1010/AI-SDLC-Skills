@@ -23,6 +23,7 @@ No existing test suite is required. If checks or the harness are missing, set th
 4. **Green.** Write the smallest implementation that passes. Run the focused check and nearby regressions. Never weaken or delete a correct assertion to get green. If the test itself is wrong, explain why against the approved criteria and keep the history.
 5. **Refactor** with checks green. Run integrated checks, types, build and lint. Stay in scope.
 6. **Hand off** the diff, linked IDs, red and green evidence, regression results and known limits to `sdlc-review`. Passing tests are not SME acceptance.
+7. **Commit** after the task passes review, with the task ID in the message, when the SME allowed local commits at intake. Pushing is a separate permission.
 
 ## Other kinds of change
 
@@ -32,6 +33,7 @@ No existing test suite is required. If checks or the harness are missing, set th
 | Styling | A layout, interaction, accessibility or snapshot assertion against the **approved** design. Never auto-accept the new screenshot as the baseline. |
 | Configuration or scripts | A failing smoke, schema, contract or build check. |
 | Migration | Failing data invariants plus forward and recovery scenarios on disposable data. |
+| API contract (no-UI product) | A failing contract test from the approved API spec: request, expected status, body and error shape. |
 | Generated code | Tests on the generator's inputs and contract, then on the output's behavior. Not "the file exists". |
 | Documentation or research | No executable check needed. |
 

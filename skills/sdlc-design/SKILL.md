@@ -9,23 +9,31 @@ description: Use when a product or change needs its look, feel, branding, screen
 
 Read [the operating contract](../sdlc-facilitate/references/operating-contract.md). Start from approved users, journeys and requirements. For an existing product, keep the current design system unless the SME chooses to change it.
 
+## 0. Choose the depth
+
+Ask the SME at the start of each slice, as an open question (you may say which way you lean):
+
+- **Quick:** mockups of the key flows, approved together.
+- **Page by page:** one [page spec](../sdlc-facilitate/templates/page-spec.md) per screen (user stories, annotated wireframe with numbered actions, Given/When/Then criteria), discussed and approved one page at a time.
+
+Record it as D10. The SME can mix them, and a page built quickly can get its spec later when refined.
+
+**No-UI products** (API or service only): skip sections 1 and 2. Design is API design: an [API spec](../sdlc-facilitate/templates/api-spec.md) per endpoint or contract (for example OpenAPI), request and response examples, the error model, naming and versioning rules. The SME approves the contract at the chosen depth.
+
 ## 1. Gather references
 
-1. Ask the SME for products, sites, screenshots or brands they like and dislike, and **what specifically** about each: layout, density, color, typography, navigation, motion, tone of voice, onboarding.
-2. If they have none, offer a short list of places to look, with a search term and what to look at in each. Check that every link works before sharing it. Options include:
-    - [Mobbin](https://mobbin.com) for real app screens and flows (account required for full access);
-    - [Screenlane](https://screenlane.com) and [Page Flows](https://pageflows.com) for flows;
-    - [Dribbble](https://dribbble.com) and [Behance](https://www.behance.net) for visual style (often concept work, not shipped products);
-    - two or three shipped products in the SME's own market.
-3. Offer two ways to share: paste links or images in chat, or drop images in a project folder such as `design/references/` (confirm the location first).
-4. Check what browser or connector access you really have before offering to browse a signed-in site. If you have none, say so and work from what the SME shares.
-5. Record each reference with the [design reference template](../sdlc-facilitate/templates/design-reference.md): source, screen, likes, dislikes and the principle to carry over.
+1. **Open with inspiration before asking for any style.** Search for 4 to 6 specific examples that match the product type and platform (for example Dribbble or Behance shots for "budget tracker app", Mobbin screens from shipped apps in the category). Open each link to confirm it loads and fits, then share it with one line on what is worth noticing: main-screen layout, color, density, type.
+2. If you cannot browse, say so and share ready-made search links instead, such as `https://dribbble.com/search/<term>` and `https://www.behance.net/search/projects?search=<term>`, plus [Mobbin](https://mobbin.com) (account needed), [Screenlane](https://screenlane.com), [Page Flows](https://pageflows.com) and two or three shipped products in the SME's market.
+3. Invite links or screenshots of anything the SME likes or dislikes, including the tool they use today. Then ask what specifically they like about each: layout, density, color, typography, navigation, motion, tone.
+4. Offer two ways to share: paste in chat, or drop images in a project folder such as `design/references/` (confirm the location first).
+5. Check what browser or connector access you really have before offering to browse a signed-in site.
+6. Record each reference with the [design reference template](../sdlc-facilitate/templates/design-reference.md): source, screen, likes, dislikes and the principle to carry over. A logo or brand page informs color and type only; pair it with an app-screen reference.
 
 ## 2. Propose directions
 
 1. Turn the references into two or three clearly different directions. Show each as a mockup or image whenever your tools allow; a text description alone cannot earn visual approval.
 2. Derive an original design. Never copy logos, illustrations or a whole interface.
-3. Explain the tradeoff of each direction, recommend one, and let the SME choose (D3).
+3. Explain the tradeoff of each direction, recommend one, and let the SME choose (D3). Never ask the SME to pick a style from text options; directions come after references, as mockups.
 
 ## 3. Make it buildable
 
@@ -44,7 +52,7 @@ Read [the operating contract](../sdlc-facilitate/references/operating-contract.m
 
 ## Optional design specialists
 
-You can add an installed design skill or agent (for example a frontend design skill) for visual execution or critique. Give it the approved brief, tokens and platform constraints; its output is a proposal until the SME approves it. Follow [specialist composition](../sdlc-facilitate/references/specialist-composition.md). Nothing is installed automatically, and the bundle works without specialists.
+An installed design skill or agent can help with execution or critique; its output is a proposal until the SME approves it. Follow [specialist composition](../sdlc-facilitate/references/specialist-composition.md).
 
 ## Hand-off
 
@@ -55,6 +63,8 @@ Tokens, components, state matrix and visual acceptance targets go to `sdlc-archi
 | If you catch yourself... | Do this instead |
 | --- | --- |
 | Picking a palette because it "looks modern" | Show options and let the SME choose |
+| Asking for a visual style before showing inspiration | Share 4 to 6 matching examples and invite screenshots first |
+| Asking the SME to approve before `sdlc-design-reviewer` ran | Run the review, then ask |
 | Getting approval from a text description | Show a mockup or image |
 | Claiming you browsed Mobbin without access | Say you could not; ask for screenshots |
 | Applying web patterns to a native app | Check platform conventions first |

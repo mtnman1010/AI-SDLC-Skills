@@ -20,6 +20,8 @@ Starter templates are in [../templates/](../templates/). Copy one when you creat
 | `08-plan.md` | Slices or phases, tasks, dependencies, demo points | plan |
 | `09-verification.md` | Test evidence, review findings, QA runs, demo feedback, acceptance | tdd, review, qa, demo |
 | `10-release.md` | Release packets, runbooks, incidents | sustain |
+| `backlog.md` | Bugs and enhancements, tagged, with size, status and slice | demo, plan |
+| `pages/` or `api/` | Page specs or API specs, one file each (when chosen) | design |
 
 Each document starts with a header: status, scope, date, author, and the baseline ID and approval reference when one exists. In a document that mixes statuses, mark each section or row.
 
@@ -38,6 +40,9 @@ Each document starts with a header: status, scope, date, author, and the baselin
 | `SEC-###` | Security finding | [review.md](../templates/review.md) |
 | `DBG-###` | Debug investigation | [debug.md](../templates/debug.md) |
 | `REL-###` / `INC-###` | Release and incident | [release.md](../templates/release.md) |
+| `CR-###` / `BUG-###` | Change request and bug | [change-request.md](../templates/change-request.md) |
+| `PAGE-###` | Page spec | [page-spec.md](../templates/page-spec.md) |
+| `API-###` | API spec | [api-spec.md](../templates/api-spec.md) |
 
 IDs never change once assigned. Retired requirements keep a tombstone row that points to what superseded them.
 

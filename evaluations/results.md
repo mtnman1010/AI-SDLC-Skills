@@ -28,3 +28,4 @@ Add one row per real run.
 
 | Date | Platform and version | Model | Scenario or smoke step | Outcome | Evidence |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | Claude Code | not recorded | Full new-product run: intake through build and demo of a small personal web app | Completed; process gaps found (question order, design inspiration, post-demo loop, versioning, secrets) and fixed in 0.5.0 | SME transcript review |

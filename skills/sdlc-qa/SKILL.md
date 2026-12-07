@@ -22,6 +22,7 @@ Read [the operating contract](../sdlc-facilitate/references/operating-contract.m
 1. Dispatch `sdlc-test-verifier` (or a scoped UI runner your platform supports) to execute. The analyst never executes and never marks anything Pass.
 2. Use the real surface: a browser for web, an emulator or device for mobile, the actual app for desktop. Static mockups prove nothing about runtime.
 3. Use disposable non-production data. Testing never authorizes purchases, messages, production changes, account connections or installs.
+4. Before a demo, open each changed screen and check text contrast against the approved accessibility target. A contrast failure is a defect, not a preference. For a no-UI product, run the contract tests from the approved API spec instead.
 
 ## 3. Results
 

@@ -9,7 +9,11 @@ Updated: YYYY-MM-DD by <agent or person>
 | Product / repository | |
 | Work type | new product / major enhancement / minor enhancement / bug fix / roadmap feature |
 | Method | Agile / Waterfall (chosen by SME on YYYY-MM-DD, DEC-###) |
-| Execution mode | dry run / planning only / implementation |
+| User interface | UI / no UI (API or service) |
+| Execution mode | planning only / implementation / dry run (rehearsal) |
+| Depth this slice | requirements: light / deep triage; design: quick / page by page |
+| Local commits | allowed after each task / not allowed (DEC-###) |
+| Current version | e.g. v0.1.0 (tag, date) |
 | Enhancement documentation | current-state reconstruction / enhancement only / not applicable |
 | SME | |
 | Delegation changes | none (default: operating contract section 3) / list areas the SME took back |

@@ -49,4 +49,5 @@ Controls go to `sdlc-requirements` and `sdlc-plan`. Findings go through `sdlc-re
 | Writing "the app is secure" | Write "no findings in the inspected scope" and list the scope |
 | Listing twenty generic OWASP items | Keep findings with a real path and consequence |
 | Accepting a risk on the SME's behalf | Present it as a D7 decision |
+| Offering a control without checking that it stops the threat | State the attack path and show how the control breaks it. If nothing practical does, offer "accept" or "reduce exposure" |
 | Running a scanner against a live site | Stop; only test environments you are authorized to test |
